@@ -1,34 +1,73 @@
-🇧🇷 Português | 🇺🇸 [English](#english)
+# Arduino SPWM — PWM Senoidal (ESP32)
 
-# arduino-spwm
-
-SPWM senoidal no ESP32 para acionamento de inversores monofásicos.
-
-**Amostras:** 89 pts · **Frequência:** 100 Hz · **Resolução:** 12 bits · **Canais:** GPIO 2 e GPIO 22
-
-## Como usar
-
-1. Abra `spwm.ino` no Arduino IDE
-2. Selecione **ESP32 Dev Module**
-3. Compile e grave
-
-Centro Tecnológico Liberato — Novo Hamburgo/RS
+🇧🇷 **Português** | 🇺🇸 [English](#english)
 
 ---
 
-<a name="english"></a>
-🇧🇷 [Português](#) | 🇺🇸 English
+## Português
 
-# arduino-spwm
+Geração de PWM senoidal (SPWM) no ESP32 para acionamento de inversores, usando tabela de 89 pontos a 100 Hz com DAC de 12 bits.
 
-Sinusoidal PWM on ESP32 for single-phase inverter control.
+### O que faz
+- Gera sinal SPWM a partir de tabela senoidal de **89 pontos**
+- Frequência fundamental: **100 Hz**
+- Resolução: **12 bits** (0–4095)
+- Saídas em **GPIO2** e **GPIO22** (complementares)
+- Timer ISR avança a tabela a cada amostra
 
-**Samples:** 89 pts · **Frequency:** 100 Hz · **Resolution:** 12-bit · **Channels:** GPIO 2 and GPIO 22
+### Tabela senoidal
+```cpp
+// 89 amostras de meio ciclo (0 → π)
+// Atualizada por interrupção de timer
+// PSC = 255 na configuração do timer
+```
 
-## Usage
+### Parâmetros
+| Parâmetro | Valor |
+|---|---|
+| Amostras por ciclo | 89 |
+| Frequência de saída | 100 Hz |
+| Resolução | 12 bits |
+| Pino A | GPIO2 |
+| Pino B | GPIO22 |
 
-1. Open `spwm.ino` in Arduino IDE
-2. Select **ESP32 Dev Module**
-3. Compile and flash
+### Aplicação
+SPWM é usado em inversores monofásicos para converter DC em AC com forma de onda senoidal filtrada.
 
-Centro Tecnológico Liberato — Novo Hamburgo/RS, Brazil
+### Plataforma
+ESP32 — Arduino Framework
+
+---
+
+## English
+
+Sinusoidal PWM (SPWM) generation on ESP32 for inverter drive, using an 89-point lookup table at 100 Hz with 12-bit DAC.
+
+### What it does
+- Generates SPWM from a **89-point** sine lookup table
+- Fundamental frequency: **100 Hz**
+- Resolution: **12 bits** (0–4095)
+- Outputs on **GPIO2** and **GPIO22** (complementary)
+- Timer ISR advances the table each sample
+
+### Sine table
+```cpp
+// 89 samples of half cycle (0 → π)
+// Updated by timer interrupt
+// PSC = 255 in timer configuration
+```
+
+### Parameters
+| Parameter | Value |
+|---|---|
+| Samples per cycle | 89 |
+| Output frequency | 100 Hz |
+| Resolution | 12 bits |
+| Pin A | GPIO2 |
+| Pin B | GPIO22 |
+
+### Application
+SPWM is used in single-phase inverters to convert DC to AC with a filtered sinusoidal waveform.
+
+### Platform
+ESP32 — Arduino Framework
