@@ -1,25 +1,10 @@
+🇧🇷 Português | 🇺🇸 [English](#english)
+
 # arduino-spwm
 
-SPWM (Senoidal PWM) com ESP32 para acionamento de inversores monofásicos.
+SPWM senoidal no ESP32 para acionamento de inversores monofásicos.
 
-## Descrição
-
-Geração de sinal PWM com modulação senoidal (SPWM) no ESP32. Utiliza uma tabela de 89 amostras que representa um semiciclo senoidal para modular o duty cycle em dois canais de saída, adequado para controle de pontes H em inversores monofásicos.
-
-## Hardware
-
-- Placa: ESP32
-- Saídas: GPIO 2 (canal 0) e GPIO 22 (canal 1)
-
-## Configuração
-
-| Parâmetro | Valor |
-|-----------|-------|
-| Frequência portadora | 100 Hz |
-| Resolução | 12 bits (0–4095) |
-| Amostras por ciclo | 89 pontos |
-| Canal 0 | GPIO 2 |
-| Canal 1 | GPIO 22 |
+**Amostras:** 89 pts · **Frequência:** 100 Hz · **Resolução:** 12 bits · **Canais:** GPIO 2 e GPIO 22
 
 ## Como usar
 
@@ -27,6 +12,23 @@ Geração de sinal PWM com modulação senoidal (SPWM) no ESP32. Utiliza uma tab
 2. Selecione **ESP32 Dev Module**
 3. Compile e grave
 
-## Escola
-
 Centro Tecnológico Liberato — Novo Hamburgo/RS
+
+---
+
+<a name="english"></a>
+🇧🇷 [Português](#) | 🇺🇸 English
+
+# arduino-spwm
+
+Sinusoidal PWM on ESP32 for single-phase inverter control.
+
+**Samples:** 89 pts · **Frequency:** 100 Hz · **Resolution:** 12-bit · **Channels:** GPIO 2 and GPIO 22
+
+## Usage
+
+1. Open `spwm.ino` in Arduino IDE
+2. Select **ESP32 Dev Module**
+3. Compile and flash
+
+Centro Tecnológico Liberato — Novo Hamburgo/RS, Brazil
